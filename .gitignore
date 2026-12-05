@@ -1,0 +1,16 @@
+# Generated reports & sensitive outputs
+reports/
+inventory.json
+*.inventory.json
+
+# Credentials & local production configs
+*.cred.xml
+*.pem
+*.key
+config/Settings.*.psd1
+!config/Settings.sample.psd1
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.tmp
