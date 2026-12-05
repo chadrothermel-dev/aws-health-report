@@ -11,13 +11,18 @@ Companion to [azure-health-report](https://github.com/chadrothermel-dev/azure-he
 | **Excel Workbook** (`AwsAsBuilt.xlsx`) | One auto-filtered, styled sheet per inventory table (uses `ImportExcel`, CSV fallback) |
 | **Editable Diagram** (`network-topology.drawio`) | Opens in [diagrams.net](https://app.diagrams.net) / draw.io desktop: Page 1 Network Overview, Page 2 Security Exposure, Page 3 Organization & Cross-Account Map, Pages 4..N one swimlane per VPC. **File > Export as > VSDX** gives a Visio file |
 
-> Try the sample outputs: [`docs/sample-health-report.html`](docs/sample-health-report.html), [`docs/sample-asbuilt.html`](docs/sample-asbuilt.html), [`docs/sample-asbuilt.xlsx`](docs/sample-asbuilt.xlsx), [`docs/sample-topology.drawio`](docs/sample-topology.drawio) (generated from the fictional 4-account "Contoso Cloud" AWS Organization in [`samples/sample-inventory.json`](samples/sample-inventory.json)).
+[![AWS Health Report Preview](docs/health-report.png)](https://chadrothermel-dev.github.io/aws-health-report/sample-health-report.html)
+
+> **Open the live interactive HTML reports in your browser (GitHub Pages):**
+> - **Interactive Health Report:** [sample-health-report.html](https://chadrothermel-dev.github.io/aws-health-report/sample-health-report.html) (repo file: [`docs/sample-health-report.html`](docs/sample-health-report.html))
+> - **Interactive As-Built & Architecture Document:** [sample-asbuilt.html](https://chadrothermel-dev.github.io/aws-health-report/sample-asbuilt.html) (repo file: [`docs/sample-asbuilt.html`](docs/sample-asbuilt.html))
+> - **Downloadable Artifacts:** [`docs/sample-asbuilt.xlsx`](docs/sample-asbuilt.xlsx) (Excel workbook) · [`docs/sample-topology.drawio`](docs/sample-topology.drawio) (editable diagrams.net / Visio) · [`samples/sample-inventory.json`](samples/sample-inventory.json)
 
 ---
 
 ## Detailed Mapping Graphs (4 Views)
 
-Every diagram is computed deterministically from AWS control-plane metadata (no agents, no packet sniffing, no external SaaS) and includes interactive zoom (`-` / `100%` / `+` / `Fit`) and hover tooltips.
+Every diagram is computed deterministically from AWS control-plane metadata (no agents, no packet sniffing, no external SaaS) and includes interactive zoom (`-` / `100%` / `+` / `Fit`) and hover tooltips. Click any diagram below to open the live interactive report.
 
 | View | What it maps |
 |---|---|
@@ -25,6 +30,21 @@ Every diagram is computed deterministically from AWS control-plane metadata (no 
 | **2. Per-VPC Deep Architecture Diagram** | One container per VPC showing Flow Logs & Overlap status, attached Gateways (`IGW`, `TGW`, `Gateway VPCE`, `Route 53 Private Zones`), and every subnet grouped by **Tier** (`PUBLIC`, `FIREWALL`, `PRIVATE-NAT`, `PRIVATE-TGW`, `ISOLATED`) and **Availability Zone**, with IPv4 utilization bars, Route Table targets + **`BLACKHOLE ROUTE`** alerts, NACL badges, and color-coded chips for **18 AWS resource kinds** (`EC2`, `ALB`, `NLB`, `GWLB`, `CLB`, `RDS`, `EKS`, `ECS`, `LMB`, `NAT`, `NFW`, `VPCE`, `EFS`, `MEM`, `R53`, `ENI`). Red-bordered chips highlight public IPs, IMDSv1, missing WAF, or public RDS. |
 | **3. Security Exposure & SG Blast-Radius Map** | 4-tier attack-surface flow: **Internet (`0.0.0.0/0` / `::/0`) & CloudFront** → **Public Entry Points** (Internet-facing LBs, Public EC2s, Public RDS, Public S3, Public EKS APIs) → **Security Group-to-Security Group Trust Chains** (`sg-alb -> sg-app :8080 -> sg-rds :5432`) → **Private Data Stores**. Direct Internet-to-management/DB/S3/EKS violations glow red. |
 | **4. Organization & Cross-Account Trust Map** | AWS Organization account cards grouped by OU showing **GuardDuty (`GD`)**, **CloudTrail (`CT`)**, and **Security Hub (`SH %`)** status per account, plus directed cross-account **IAM Role Trust** (flagging external roles missing `ExternalId`) and **Cross-Account VPC Peering** edges to trusted partners vs. unverified external AWS accounts. |
+
+### 1. Enterprise Network Topology
+[![Enterprise Network Topology](docs/topology-overview.png)](https://chadrothermel-dev.github.io/aws-health-report/sample-health-report.html)
+
+### 2. Per-VPC Detailed Architecture (Subnets, AZs, Route Tables & Resources)
+[![Per-VPC Architecture Diagram](docs/topology-vpc.png)](https://chadrothermel-dev.github.io/aws-health-report/sample-asbuilt.html#vpcs)
+
+### 3. Security Exposure & Security Group Trust Map
+[![Security Exposure and SG Map](docs/security-exposure.png)](https://chadrothermel-dev.github.io/aws-health-report/sample-health-report.html)
+
+### 4. AWS Organization & Cross-Account Trust Map
+[![AWS Organization and Cross-Account Map](docs/org-accounts.png)](https://chadrothermel-dev.github.io/aws-health-report/sample-health-report.html)
+
+### As-Built Documentation Cover
+[![AWS As-Built Report Cover](docs/asbuilt-cover.png)](https://chadrothermel-dev.github.io/aws-health-report/sample-asbuilt.html)
 
 ---
 
