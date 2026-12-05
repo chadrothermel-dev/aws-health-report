@@ -11,6 +11,8 @@ Companion to [azure-health-report](https://github.com/chadrothermel-dev/azure-he
 | **Excel Workbook** (`AwsAsBuilt.xlsx`) | One auto-filtered, styled sheet per inventory table (uses `ImportExcel`, CSV fallback) |
 | **Editable Diagram** (`network-topology.drawio`) | Opens in [diagrams.net](https://app.diagrams.net) / draw.io desktop: Page 1 Network Overview, Page 2 Security Exposure, Page 3 Organization & Cross-Account Map, Pages 4..N one swimlane per VPC. **File > Export as > VSDX** gives a Visio file |
 
+> Try the sample outputs: [`docs/sample-health-report.html`](docs/sample-health-report.html), [`docs/sample-asbuilt.html`](docs/sample-asbuilt.html), [`docs/sample-asbuilt.xlsx`](docs/sample-asbuilt.xlsx), [`docs/sample-topology.drawio`](docs/sample-topology.drawio) (generated from the fictional 4-account "Contoso Cloud" AWS Organization in [`samples/sample-inventory.json`](samples/sample-inventory.json)).
+
 ---
 
 ## Detailed Mapping Graphs (4 Views)
